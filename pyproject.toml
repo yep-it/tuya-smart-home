@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "smart-home"
+version = "0.3.0"
+description = "Windows tray app that controls Tuya devices over the home network"
+requires-python = ">=3.13"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "YEP" }]
+dependencies = ["PySide6-Essentials==6.12.1", "tinytuya==1.22.0", "pyqtgraph==0.14.0"]
+
+[project.urls]
+Repository = "https://github.com/yep-it/tuya-smart-home"
+
+[project.optional-dependencies]
+dev = ["pytest", "pytest-qt", "pyinstaller==6.22.3"]
+
+[project.gui-scripts]
+smart-home = "smarthome.app:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "tests"]
+qt_api = "pyside6"
+addopts = "-q"
+markers = ["loopback: may connect to 127.0.0.1", "tries_network: checks that the network is blocked"]
